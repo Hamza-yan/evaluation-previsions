@@ -1,7 +1,7 @@
 # Data dictionary: grocery demand and stock evaluation dataset
 
 Real data from one grocery store in Morocco, prepared read-only for an independent evaluation.
-Prepared on 29 December 2026. Product names, brands, suppliers, customers, staff and all prices have been removed.
+Prepared on 29 December 2026 (version 2: 6 exchanged pieces moved from sales to returns). Product names, brands, suppliers, customers, staff and all prices have been removed.
 
 ## 1. At a glance
 
@@ -51,7 +51,7 @@ full range (about 6,000 products, most of them slow), so averages over this samp
 | `product_id` | See products.csv |
 | `product_listed` | 1 from the product's first receipt or sale; 0 before that. Only P006 (from 3 August) and P008 (from 4 August) have days at 0, and their other values are blank on those days |
 | `units_sold` | Pieces sold that day, completed sales only, before customer returns. **0 = the store was open and sold none** |
-| `units_returned` | Pieces brought back by customers that day (8 pieces in total) |
+| `units_returned` | Pieces brought back by customers that day, refunded or exchanged (14 pieces in total) |
 | `units_received` | Pieces received from suppliers that day |
 | `opening_stock` | Stock level saved by the software once that day, normally before or early in trading |
 | `closing_stock` | The next day's `opening_stock`. Blank if the next day has no record |
@@ -72,7 +72,7 @@ full range (about 6,000 products, most of them slow), so averages over this samp
 | Stock record complete / opening only / closing only / missing / not listed | 2,919 / 462 / 438 / 1,210 / 95 |
 | `out_of_stock` = 1 / 0 / blank | 550 / 3,283 / 1,291 |
 | `ran_out_during_day` = 1 | 50 |
-| Listed days with zero sales | 3,774 |
+| Listed days with zero sales | 3,777 |
 
 ## 5. forecasts.csv
 
@@ -114,8 +114,9 @@ Two types of forecast, never to be mixed:
 5. **A thirty-day figure is a total, not a daily profile.** Dividing it by 30 does not give a real forecast for each day.
 6. **Reorder quantities are scarce.** 29 exist: 26 on 16 December 2026, the last day of actuals, and 3 for P002 (30 September to 2 October). Their
    result cannot be judged properly with this dataset.
-7. **Stock is a software record, not a count.** On complete days, opening + received + returned - sold equals closing on 93.6% of rows. The
-   rest comes from corrections, losses, counts, or a record saved after trading had begun. Five opening values are negative and were left as stored.
+7. **Stock is a software record, not a count.** On complete days, opening + received + returned - sold equals closing on 93.5% of rows. The
+   rest comes from corrections, losses, counts, or a record saved after trading had begun. For 6 exchanged pieces (5 product-days), the till
+   lowered the stock instead of raising it. Five opening values are negative and were left as stored.
 8. **Stock records are missing on many days**, mostly from June to early September. Some were left blank on purpose because the software
    had judged them unreliable.
 9. **`out_of_stock` and `out_of_stock_estimated` sometimes disagree**: on 125 of the 3,831 rows where both are known.
