@@ -11,7 +11,7 @@ Prepared on 29 December 2026 (version 2: 6 exchanged pieces moved from sales to 
 | Actuals period | 17 June 2026 to 16 December 2026 (183 calendar days, no gap in sales records) |
 | `daily_sales_stock.csv` | 5,124 rows = 28 products x 183 days, one row per product and day |
 | `forecasts.csv` | 3,734 rows: 3,183 thirty-day forecasts and 551 daily forecasts |
-| Store time zone | Africa/Casablanca (UTC+1 during the whole period) |
+| Store time zone | Africa/Casablanca (UTC+1 until 20 September 2026, 02:00; UTC+0 since, per the IANA time zone database) |
 | Unit | All products are sold and counted by the piece |
 | Currency, prices | Not included |
 
